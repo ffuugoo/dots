@@ -19,6 +19,11 @@
 
 [merge]
 	conflictstyle = zdiff3
+	tool = smerge
+
+[mergetool "smerge"]
+	cmd = smerge mergetool \"$BASE\" \"$LOCAL\" \"$REMOTE\" -o \"$MERGED\"
+	trustExitCode = true
 
 [status]
 	submodulesummary = 1
