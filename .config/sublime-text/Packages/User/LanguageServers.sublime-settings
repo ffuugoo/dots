@@ -1,0 +1,21 @@
+{
+    "ruby-lsp": {
+        "enabled": true,
+        "command": ["ruby-lsp"],
+        "selector": "source.ruby | text.html.rails",
+
+        "initialization_options": {
+            "enabledFeatures": {
+                "diagnostics": true
+            },
+
+            "experimentalFeaturesEnabled": true
+        }
+    },
+
+    "steep": {
+        "enabled": true,
+        "command": ["steep", "langserver"],
+        "selector": "source.ruby",
+    }
+}

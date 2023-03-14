@@ -1,0 +1,24 @@
+{
+    "server_path": "/opt/homebrew/bin/docker-langserver",
+
+    "settings": {
+        "docker": {
+            "languageserver": {
+                "diagnostics": {
+                    "deprecatedMaintainer": "warning",
+                    "directiveCasing": "warning",
+                    "emptyContinuationLine": "warning",
+                    "instructionCasing": "warning",
+                    "instructionCmdMultiple": "warning",
+                    "instructionEntrypointMultiple": "warning",
+                    "instructionHealthcheckMultiple": "warning",
+                    "instructionJSONInSingleQuotes": "warning"
+                },
+
+                "formatter": {
+                    "ignoreMultilineInstructions": false,
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,217 @@
+{
+    "server_path": "/opt/homebrew/opt/rustup/bin/rust-analyzer",
+
+    "initialization_options": {
+        "cargo.autoreload": true,
+
+        "cargo.allTargets": false,
+
+        "cargo.features": [],
+        "cargo.noDefaultFeatures": false,
+
+        "cargo.noDeps": false,
+
+        "cargo.cfgs": ["debug_assertions"],
+        "cargo.target": null,
+
+        "cargo.extraArgs": [],
+        "cargo.extraEnv": {},
+
+        "cargo.targetDir": null,
+
+
+        "checkOnSave": true,
+
+        "check.command": "check",
+
+        "check.workspace": true,
+        "check.allTargets": false,
+        "check.features": null,
+        "check.noDefaultFeatures": null,
+
+        "check.targets": null,
+
+        "check.extraArgs": [],
+        "check.extraEnv": {},
+
+        "check.ignore": [],
+
+
+        "diagnostics.enable": true,
+
+        "diagnostics.experimental.enable": false,
+        "diagnostics.styleLints.enable": true,
+
+        "diagnostics.warningsAsInfo": [],
+        "diagnostics.warningsAsHint": [],
+        "diagnostics.disabled": [],
+
+
+        "workspace.symbol.search.scope": "workspace",
+        "workspace.symbol.search.kind": "all_symbols",
+        "workspace.symbol.search.limit": 128,
+
+        "references.excludeImports": true,
+        "references.excludeTests": true,
+
+        "signatureInfo.detail": "parameters",
+        "signatureInfo.documentation.enable": false,
+
+
+        "completion.fullFunctionSignatures.enable": false,
+        "completion.callable.snippets": "fill_arguments",
+
+        "completion.autoimport.enable": true,
+        "completion.privateEditable.enable": true,
+        "completion.postfix.enable": true,
+
+        "completion.autoself.enable": false,
+        "completion.termSearch.enable": false,
+
+
+        "imports.group.enable": true,
+
+        "imports.granularity.group": "crate",
+        "imports.granularity.enforce": false,
+
+        "imports.merge.glob": true,
+
+        "imports.prefix": "self",
+
+        "imports.preferPrelude": false,
+        "imports.preferNoStd": false,
+
+
+        "assist.expressionFillDefault": "todo",
+        "assist.emitMustUse": false,
+
+
+        "semanticHighlighting.strings.enable": true,
+
+        "semanticHighlighting.operator.enable": true,
+        "semanticHighlighting.operator.specialization.enable": false,
+
+        "semanticHighlighting.punctuation.enable": false,
+        "semanticHighlighting.punctuation.specialization.enable": false,
+        "semanticHighlighting.punctuation.separate.macro.bang": false,
+
+        "semanticHighlighting.doc.comment.inject.enable": true,
+
+        "semanticHighlighting.nonStandardTokens": true,
+
+
+        "inlayHints.maxLength": 25,
+
+        "inlayHints.renderColons": true,
+        "inlayHints.closureStyle": "rust_analyzer",
+
+        "inlayHints.typeHints.enable": true,
+        "inlayHints.typeHints.hideNamedConstructor": true,
+        "inlayHints.typeHints.hideClosureInitialization": true,
+
+        "inlayHints.closureReturnTypeHints.enable": "with_block",
+        "inlayHints.closureCaptureHints.enable": false,
+
+        "inlayHints.parameterHints.enable": true,
+        "inlayHints.chainingHints.enable": true,
+
+        "inlayHints.bindingModeHints.enable": false,
+
+        "inlayHints.lifetimeElisionHints.enable": "skip_trivial",
+        "inlayHints.lifetimeElisionHints.useParameterNames": true,
+
+        "inlayHints.reborrowHints.enable": "never",
+        "inlayHints.implicitDrops.enable": false,
+
+        "inlayHints.expressionAdjustmentHints.enable": "never",
+        "inlayHints.expressionAdjustmentHints.hideOutsideUnsafe": true,
+        "inlayHints.expressionAdjustmentHints.mode": "prefix",
+
+        "inlayHints.discriminantHints.enable": "never",
+        "inlayHints.rangeExclusiveHints.enable": false,
+
+        "inlayHints.closingBraceHints.enable": false,
+        "inlayHints.closingBraceHints.minLines": 25,
+
+
+        "highlightRelated.references.enable": true,
+
+        "highlightRelated.closureCaptures.enable": true,
+
+        "highlightRelated.exitPoints.enable": true,
+        "highlightRelated.yieldPoints.enable": true,
+        "highlightRelated.breakPoints.enable": true,
+
+
+        "lens.enable": true,
+
+        "lens.location": "above_name",
+
+        "lens.run.enable": true,
+        "lens.debug.enable": false,
+
+        "lens.references.adt.enable": false,
+        "lens.references.enumVariant.enable": false,
+        "lens.references.method.enable": false,
+        "lens.references.trait.enable": false,
+
+        "lens.implementations.enable": false,
+
+
+        "hover.documentation.enable": true,
+        "hover.documentation.keywords.enable": true,
+
+        "hover.links.enable": true,
+
+        "hover.show.fields": 5,
+        "hover.show.enumVariants": 5,
+        "hover.show.traitAssocItems": null,
+
+        "hover.memoryLayout.enable": false,
+        "hover.memoryLayout.size": "decimal",
+        "hover.memoryLayout.alignment": "decimal",
+        "hover.memoryLayout.offset": "decimal",
+        "hover.memoryLayout.niches": false,
+
+        "hover.actions.enable": false,
+
+        "hover.actions.run.enable": false,
+        "hover.actions.debug.enable": false,
+
+        "hover.actions.gotoTypeDef.enable": false,
+        "hover.actions.references.enable": false,
+
+        "hover.actions.implementations.enable": false,
+
+
+        "rustfmt.rangeFormatting.enable": true,
+        "rustfmt.extraArgs": ["+nightly"],
+
+        "joinLines.joinAssignments": true,
+        "joinLines.joinElseIf": true,
+        "joinLines.unwrapTrivialBlock": true,
+        "joinLines.removeTrailingComma": true,
+
+
+        "typing.continueCommentsOnNewline": true,
+        "typing.triggerChars": "=.",
+
+        "terminusUsePanel": true,
+        "terminusAutoClose": false,
+
+
+        "procMacro.enable": true,
+        "procMacro.attributes.enable": true,
+        "procMacro.ignored": {},
+
+        "interpret.tests": false,
+
+        "files.watcher": "client",
+        "files.exclude": [],
+
+        "cachePriming.enable": true,
+        "cachePriming.numThreads": 0,
+
+        "notifications.cargoTomlNotFound": true,
+    }
+}

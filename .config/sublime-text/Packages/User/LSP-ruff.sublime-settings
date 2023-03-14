@@ -1,0 +1,15 @@
+{
+    "server_path": "/opt/homebrew/bin/ruff",
+
+    "initialization_options": {
+        "settings.lint.enable": true,
+
+        "settings.fixAll": true,
+        "settings.organizeImports": true,
+
+        "settings.codeAction.fixViolation.enable": true,
+        "settings.codeAction.disableRuleComment.enable": true,
+
+        "settings.logLevel": "error",
+    }
+}

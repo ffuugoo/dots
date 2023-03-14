@@ -1,0 +1,43 @@
+{
+    "bootstrapped": true,
+    "in_process_packages": [],
+
+    "auto_upgrade": true,
+
+    "installed_packages": [
+        "Package Control",
+
+        "A File Icon",
+        "Alignment",
+        "BracketHighlighter",
+        "GitHubTools",
+        "MoveTab",
+
+
+        "LSP",
+        "LSP-file-watcher-rust",
+
+        "LSP-rust-analyzer",
+
+        "LSP-basedpyright",
+        "LSP-ruff",
+
+        "LSP-bash",
+
+        "LSP-dockerfile",
+        "LSP-json",
+        "LSP-yaml",
+
+        "Terminus",
+
+
+        "MarkdownEditing",
+
+        "Dockerfile Syntax Highlighting",
+        "Protobuf Syntax Hightlighting",
+        "TOML",
+
+        "Autotools",
+        "CMake",
+    ],
+}

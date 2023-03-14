@@ -1,0 +1,9 @@
+/*
+
+!.gitignore
+!/Packages/
+
+/Packages/User/Package Control.user-ca-bundle
+
+/Packages/User/Terminus
+/Packages/User/Terminus.hidden-color-scheme
