@@ -1,0 +1,27 @@
+[user]
+	name = Roman Titov
+	email = ffuugoo@users.noreply.github.com
+
+[init]
+	defaultBranch = main
+
+[push]
+	default = upstream
+
+[core]
+	excludesFile = ~/.gitignore
+	editor = subl --wait
+	pager = less -FR -+X
+
+[diff]
+	algorithm = histogram
+	submodule = log
+
+[merge]
+	conflictstyle = zdiff3
+
+[status]
+	submodulesummary = 1
+
+[submodule]
+	recurse = true
