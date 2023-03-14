@@ -1,0 +1,11 @@
+.DS_Store
+
+/.claude/
+/.codex/
+
+.worktree/
+
+*.sublime-project
+*.sublime-workspace
+
+.zed/
