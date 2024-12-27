@@ -1,0 +1,38 @@
+[
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-space": "editor::ShowCompletions",
+      "alt-shift-space": "editor::ShowSignatureHelp",
+      "cmd-enter": "editor::ToggleCodeActions",
+
+      "cmd-home": "editor::MoveToBeginning",
+      "cmd-end": "editor::MoveToEnd",
+      "cmd-shift-home": "editor::SelectToBeginning",
+      "cmd-shift-end": "editor::SelectToEnd",
+
+      "ctrl-space": null,
+      "cmd-i": null,
+      "cmd-.": null,
+
+      "ctrl-f": null,
+      "ctrl-b": null,
+      "ctrl-shift-f": null,
+      "ctrl-shift-b": null,
+    }
+  },
+  {
+    "context": "Editor && (showing_completions || showing_code_actions)",
+    "bindings": {
+      "tab": "editor::ContextMenuNext",
+      "shift-tab": "editor::ContextMenuPrevious",
+    }
+  },
+  {
+    "context": "AcpThread > Editor",
+    "use_key_equivalents": true,
+    "bindings": {
+      "cmd-enter": "agent::Chat",
+    }
+  }
+]

@@ -1,0 +1,526 @@
+{
+  "theme": {
+    "mode": "system",
+    "light": "Ayu Light",
+    "dark": "Ayu Mirage",
+  },
+
+  "icon_theme": "Bearded Icons",
+
+  "ui_font_family": ".ZedSans",
+  "ui_font_size": 15,
+
+  "buffer_font_family": "Monaco",
+  "buffer_font_size": 14,
+  "agent_buffer_font_size": 13,
+  "git_commit_buffer_font_size": 13,
+
+  "buffer_line_height": {
+    "custom": 1.4,
+  },
+
+
+  "base_keymap": "SublimeText",
+  "multi_cursor_modifier": "cmd_or_ctrl",
+
+
+  "current_line_highlight": "gutter",
+
+  "show_whitespaces": "selection",
+
+  "wrap_guides": [100],
+
+  "soft_wrap": "none",
+  "preferred_line_length": 120,
+
+
+  "cli_default_open_behavior": "existing_window",
+  "when_closing_with_no_tabs": "close_window",
+
+  "seed_search_query_from_cursor": "selection",
+  "use_smartcase_search": true,
+
+  "double_click_in_multibuffer": "open",
+
+  "pane_split_direction_horizontal": "down",
+  "pane_split_direction_vertical": "right",
+
+  "vertical_scroll_margin": 1,
+
+
+  "enable_language_server": true,
+
+  "hover_popover_enabled": true,
+
+  "auto_signature_help": false,
+  "show_signature_help_after_edits": false,
+
+  "show_completions_on_input": true,
+  "show_completion_documentation": true,
+
+  "inlay_hints": {
+    "enabled": true,
+  },
+
+  "diagnostics": {
+    "include_warnings": true,
+  },
+
+
+  "languages": {
+    "Rust": {
+      "enable_language_server": true,
+    }
+  },
+
+  "lsp": {
+    "rust-analyzer": {
+      "binary": {
+        "path": "/opt/homebrew/opt/rustup/bin/rust-analyzer",
+      },
+
+      "initialization_options": {
+        "cargo": {
+          "autoreload": true,
+
+          "allTargets": false,
+          "features": [],
+          "noDefaultFeatures": false,
+
+          "cfgs": ["debug_assertions"],
+          "target": null,
+
+          "extraArgs": [],
+          "extraEnv": {},
+
+          "noDeps": false,
+          "targetDir": null,
+        },
+
+        "checkOnSave": true,
+
+        "check": {
+          "command": "check",
+
+          "workspace": true,
+          "allTargets": false,
+          "features": null,
+          "noDefaultFeatures": null,
+
+          "targets": null,
+
+          "extraArgs": [],
+          "extraEnv": {},
+
+          "ignore": [],
+        },
+
+        "diagnostics": {
+          "enable": true,
+
+          "experimental": { "enable": false },
+          "styleLints": { "enable": true },
+
+          "warningsAsInfo": [],
+          "warningsAsHint": [],
+          "disabled": [],
+        },
+
+        "workspace": {
+          "symbol": {
+            "search": {
+              "scope": "workspace",
+              "kind": "all_symbols",
+              "limit": 128,
+            }
+          }
+        },
+
+        "references": {
+          "excludeImports": true,
+          "excludeTests": true,
+        },
+
+        "signatureInfo": {
+          "detail": "parameters",
+          "documentation": { "enable": false },
+        },
+
+        "completion": {
+          "fullFunctionSignatures": { "enable": false },
+
+          "callable": {
+            "snippets": "fill_arguments",
+          },
+
+          "autoimport": { "enable": true },
+          "privateEditable": { "enable": true },
+          "postfix": { "enable": true },
+
+          "autoself": { "enable": false },
+          "termSearch": { "enable": false },
+        },
+
+        "imports": {
+          "group": { "enable": true },
+
+          "granularity": {
+            "group": "crate",
+            "enforce": false,
+          },
+
+          "merge": {
+            "glob": true,
+          },
+
+          "prefix": "self",
+
+          "preferPrelude": false,
+          "preferNoStd": false,
+        },
+
+        "assist": {
+          "expressionFillDefault": "todo",
+          "emitMustUse": false,
+        },
+
+        "semanticHighlighting": {
+          "strings": { "enable": true },
+
+          "operator": {
+            "enable": true,
+            "specialization": { "enable": false },
+          },
+
+          "punctuation": {
+            "enable": false,
+            "specialization": { "enable": false },
+
+            "separate": {
+              "macro": {
+                "bang": false,
+              }
+            }
+          },
+
+          "doc": {
+            "comment": {
+              "inject": { "enable": true },
+            }
+          },
+
+          "nonStandardTokens": true,
+        },
+
+        "inlayHints": {
+          "maxLength": 25,
+
+          "renderColons": true,
+          "closureStyle": "rust_analyzer",
+
+          "typeHints": {
+            "enable": true,
+            "hideNamedConstructor": true,
+            "hideClosureInitialization": true,
+          },
+
+          "closureReturnTypeHints": { "enable": "with_block" },
+          "closureCaptureHints": { "enable": false },
+
+          "parameterHints": { "enable": true },
+          "chainingHints": { "enable": true },
+
+          "bindingModeHints": { "enable": false },
+
+          "lifetimeElisionHints": {
+            "enable": "skip_trivial",
+            "useParameterNames": true,
+          },
+
+          "reborrowHints": { "enable": "never" },
+          "implicitDrops": { "enable": false },
+
+          "expressionAdjustmentHints": {
+            "enable": "never",
+            "hideOutsideUnsafe": true,
+            "mode": "prefix",
+          },
+
+          "discriminantHints": { "enable": "never" },
+          "rangeExclusiveHints": { "enable": false },
+
+          "closingBraceHints": {
+            "enable": false,
+            "minLines": 25,
+          }
+        },
+
+        "highlightRelated": {
+          "references": { "enable": true },
+
+          "closureCaptures": { "enable": true },
+
+          "exitPoints": { "enable": true },
+          "yieldPoints": { "enable": true },
+          "breakPoints": { "enable": true }
+        },
+
+        "lens": {
+          "enable": true,
+
+          "location": "above_name",
+
+          "run": { "enable": true },
+          "debug": { "enable": false },
+
+          "references": {
+            "adt": { "enable": false },
+            "enumVariant": { "enable": false },
+            "method": { "enable": false },
+            "trait": { "enable": false }
+          },
+
+          "implementations": { "enable": false }
+        },
+
+        "hover": {
+          "documentation": {
+            "enable": true,
+            "keywords": { "enable": true }
+          },
+
+          "links.enable": true,
+
+          "show": {
+            "fields": 5,
+            "enumVariants": 5,
+            "traitAssocItems": null,
+          },
+
+          "memoryLayout": {
+            "enable": false,
+            "size": "decimal",
+            "alignment": "decimal",
+            "offset": "decimal",
+            "niches": false,
+          },
+
+          "actions": {
+            "enable": false,
+
+            "run": { "enable": false },
+            "debug": { "enable": false },
+
+            "gotoTypeDef": { "enable": false },
+            "references": { "enable": false },
+
+            "implementations": { "enable": false }
+          }
+        },
+
+        "rustfmt": {
+          "rangeFormatting.enable": true,
+          "extraArgs": ["+nightly"],
+        },
+
+        "joinLines": {
+          "joinAssignments": true,
+          "joinElseIf": true,
+          "unwrapTrivialBlock": true,
+          "removeTrailingComma": true,
+        },
+
+        "procMacro": {
+          "enable": true,
+          "attributes.enable": true,
+          "ignored": {}
+        },
+
+        "interpret": {
+          "tests": false,
+        },
+
+        "notifications": {
+          "cargoTomlNotFound": true,
+        },
+
+        "cachePriming": {
+          "enable": true,
+          "numThreads": 0,
+        }
+      }
+    }
+  },
+
+
+  "show_edit_predictions": true,
+
+  "edit_predictions": {
+    "provider": "copilot",
+    "mode": "subtle",
+  },
+
+
+  "formatter": "auto",
+
+  "format_on_save": "off",
+  "use_on_type_format": false,
+
+
+  "agent": {
+    "enabled": true,
+
+    "button": true,
+    "dock": "right",
+    "sidebar_side": "right",
+
+    "use_modifier_to_send": true,
+    "enable_feedback": false,
+
+    "default_profile": "write",
+
+    "tool_permissions": {
+      "default": "confirm",
+      "tools": {}
+    },
+
+    "default_model": {
+      "provider": "openai-subscribed",
+      "model": "gpt-6.1-sol",
+      "effort": "high",
+      "enable_thinking": true,
+    },
+
+    "favorite_models": [],
+  },
+
+  "agent_servers": {
+    "codex-acp": {
+      "type": "registry",
+
+      "default_config_options": {
+        "mode": "workspace-write",
+        "model": "gpt-6.1-sol"
+      }
+    },
+
+    "claude-acp": {
+      "type": "registry",
+
+      "default_config_options": {
+        "mode": "acceptEdits"
+      }
+    }
+  },
+
+
+  "jupyter": {
+    "enabled": false,
+  },
+
+  "journal": {
+    "path": "~",
+    "hour_format": "hour24",
+  },
+
+
+  "file_types": {
+    "JSONC": ["sublime-settings", "sublime-keymap", "sublime-mousemap"],
+  },
+
+
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+  },
+
+  "preview_tabs": {
+    "enabled": true,
+    "enable_preview_from_file_finder": true,
+    "enable_keep_preview_on_code_navigation": true,
+  },
+
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": false,
+    "selections_menu": false,
+  },
+
+  "gutter": {
+    "line_numbers": true,
+    "runnables": false,
+    "breakpoints": true,
+    "folds": true,
+  },
+
+  "git": {
+    "git_gutter": "tracked_files",
+    "inline_blame": { "enabled": false },
+    "worktree_directory": ".worktree",
+  },
+
+  "minimap": {
+    "show": "always",
+    "thumb": "hover",
+    "thumb_border": "none",
+    "current_line_highlight": "line",
+  },
+
+  "project_panel": {
+    "button": true,
+    "dock": "left",
+
+    "hide_root": true,
+    "sticky_scroll": false,
+    "auto_fold_dirs": false,
+    "auto_reveal_entries": false,
+
+    "default_width": 300,
+    "indent_size": 15,
+  },
+
+  "git_panel": {
+    "button": true,
+    "dock": "left",
+  },
+
+  "outline_panel": {
+    "button": true,
+    "dock": "left",
+
+    "auto_reveal_entries": false,
+
+    "default_width": 300,
+    "indent_size": 15,
+  },
+
+  "collaboration_panel": {
+    "button": true,
+    "dock": "right",
+  },
+
+
+  "show_call_status_icon": true,
+
+  "calls": {
+    "mute_on_join": true,
+    "share_on_join": false,
+  },
+
+
+  "auto_update": true,
+
+  "auto_install_extensions": {
+    "html": false,
+  },
+
+  "node": {
+    "ignore_system_version": true,
+  },
+
+
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+  }
+}
