@@ -1,0 +1,27 @@
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+model_context_window = 500000
+model_auto_compact_token_limit = 450000
+personality = "pragmatic"
+
+approval_policy = "on-request"
+approvals_reviewer = "user"
+
+default_permissions = ":read-only"
+
+[tui]
+theme = "catppuccin-latte"
+status_line = ["current-dir", "git-branch", "model", "reasoning", "context-used"]
+status_line_use_colors = true
+show_tooltips = false
+screen_reader_detection_done = true
+recap_2026_seen = true
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[realtime]
+voice = "cove"
+
+[projects."/Users/ffuugoo/.dots"]
+trust_level = "trusted"
