@@ -147,6 +147,28 @@ or when the user asks about specific options, flags, arguments or edge cases.
 Render manpages with `MANWIDTH=100 man $manpage | col -bx`.
 
 
+## Web Access
+
+If a server blocks access through the Web tool or `curl`,
+you may try `playwright-cli`.
+
+Ask before first use in a conversation, even if the browser is already running,
+unless the user has already requested or approved Playwright.
+Starting a browser from inside the sandbox requires elevated permissions.
+Explain why Playwright is needed and use the permission prompt to request approval,
+without a separate confirmation first.
+
+Once the browser is running, `playwright-cli` commands can use that session
+from inside the sandbox.
+
+Use WebKit by default with Playwright (`--browser webkit` in `playwright-cli`),
+unless the task requires another browser. WebKit is the browser kept installed locally.
+
+Use headed mode when the user needs to interact with the browser,
+such as logging in or completing CAPTCHAs or other human-verification checks.
+The user can complete these checks when needed.
+
+
 ## `AGENTS.md` and `CLAUDE.md`
 
 `AGENTS.md`/`CLAUDE.md` is likely a symlink into `~/.dots` directory.

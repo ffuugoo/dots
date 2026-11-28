@@ -5,7 +5,24 @@ description: >-
   Focuses on semantic accuracy, project vocabulary, and explaining non-obvious behavior.
 ---
 
+# Commits
+
+When creating or revising a commit series, keep each commit focused on one coherent change.
+Each commit must build and pass its applicable checks independently.
+Validate affected commits in the range, not only the tip.
+
+Name the concrete change in the subject.
+Leave the body empty when the subject says everything needed.
+Use the body for a constraint, decision or measurement the subject cannot hold.
+Keep explanations needed to understand the current code next to that code.
+
 # Code Structure
+
+Implement what the current task requires.
+Avoid adding variants, fields or functions solely for anticipated future use.
+
+Put behavior on the type whose data it primarily concerns,
+when that makes the interface simpler.
 
 Organize source files from general entry points and public interfaces toward specific
 implementation details.
@@ -28,9 +45,31 @@ Declare and initialize local variables as close as practical to their first use.
 Do not collect declarations at the beginning of a scope. Move a declaration earlier
 only when evaluation order, lifetime, shared use or another concrete constraint requires it.
 
+# Naming
+
+Remove words already supplied by the surrounding context, while keeping the meaning clear.
+Name outcomes for what they mean to callers, rather than for the values they contain.
+
+# Tests
+
+Keep fixtures and generated data as small as the tested behavior allows.
+Vary fields that affect that behavior; use fixed values for irrelevant fields.
+Document intentional generator restrictions so later tests can extend them when needed.
+
+Name helpers for what they construct or do, and distinguish them from the tests themselves.
+Share setup for cases that differ only in input, while keeping the behavior and assertions visible.
+Name sentinel values for their role and explain non-obvious choices at their definition.
+
+Failure messages should identify the failed expectation and include relevant values.
+
 # Documentation
 
 Write for a reader who has the repository and code, but not the conversation that led to it.
+
+Describe current behavior.
+Retain historical or rejected designs only when they explain a current constraint.
+Document information the signature does not already convey.
+State a shared rule once, where it applies to all the relevant code.
 
 ## Explain the Reason
 
@@ -91,3 +130,23 @@ Preserve every necessary premise when condensing an explanation.
 
 When reviewing wording, separate semantic problems from grammar and style.
 Report meaning errors explicitly instead of silently treating them as prose cleanup.
+
+# Checking the User's Edits
+
+The user often edits comments and docs by hand, then asks to "check my edits",
+"reword my last edit" or "reflow".
+
+Find the edits with `git diff`. If the user staged their own work before,
+`git diff --cached` holds it; ask when it is unclear which changes are theirs.
+Review only the changed text and the sentences around it that the change affects.
+
+Fix wording, grammar and line breaks directly, as unstaged edits,
+and keep the user's structure and vocabulary.
+For a problem with meaning, such as a wrong claim, a missing step or a term used
+differently than in the code, explain it and propose a fix instead of rewriting silently.
+Then list what changed, briefly.
+
+Break comment lines at the width the surrounding code uses, usually 100 columns,
+at sentence or clause boundaries.
+When the user asks to match another comment ("word it like the other callers"),
+reuse that comment's structure and terms.

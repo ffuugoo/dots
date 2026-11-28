@@ -21,6 +21,8 @@ For Rust Reference and Rustonomicon use [`Docs`](../docs/SKILL.md) skill.
 
 ### Code Structure
 
+Keep a type's primary implementation close to its definition.
+
 Keep execution order visible in source order. Compute a value immediately before the step
 that consumes it, unless earlier evaluation is required for correctness.
 
@@ -31,6 +33,17 @@ After a `let ... else` block, add a blank line before the value is used.
 
 Put a blank line between multiline `match` arms.
 Short adjacent arms may remain compact when they form one obvious group.
+
+### Types and Results
+
+Prefer the crate's existing `Result` alias.
+Use a descriptive type alias when several related signatures repeat the same meaningful type.
+
+Prefer a named enum when nested wrappers such as `Option<Result<T, E>>` obscure distinct outcomes.
+Keep the nested types when their meaning is clear.
+
+Derive `Debug` on plain-data types by default.
+Add `Clone` when copying those values is useful.
 
 ### Intermediate Values
 
@@ -46,6 +59,9 @@ Name resolved defaults and derived flags before branching on them.
 Do not repeat a long field-access or fallback expression in a condition.
 
 ### Patterns and References
+
+Destructure a struct parameter when the function needs to consider its fields together.
+List every field when adding a field should require reviewing the function's behavior.
 
 Use reference destructuring in closures when it removes dereference noise
 without obscuring the item type.
@@ -68,6 +84,13 @@ Visually separate setup, execution, result extraction and assertions.
 
 Build nontrivial fixture values in named locals before storing them.
 Keep the state transition being tested easy to identify.
+
+When using `proptest`, pass explicit formatting arguments to custom `prop_assert_eq!` messages.
+The macro combines the format string with its own text, so implicit variable capture is unavailable.
+
+### Comments
+
+Use rustdoc for contracts and ordinary comments for local implementation reasons.
 
 ### Restraint
 

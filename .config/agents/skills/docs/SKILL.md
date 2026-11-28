@@ -3,8 +3,8 @@ name: docs
 description: >-
   Use when looking up reference documentation for installed tools, languages,
   libraries, or services, including Zed, Sublime Text, Sublime Merge, Ghostty,
-  GitHub, Rust, rust-analyzer, Qdrant, and Acorn. Covers manpages, web-hosted
-  and GitHub-hosted docs.
+  GitHub, Playwright, Rust, rust-analyzer, Qdrant, and Acorn. Covers manpages,
+  web-hosted and GitHub-hosted docs.
 ---
 
 # Docs 👩‍⚕️
@@ -93,6 +93,17 @@ Where to find documentation for specific tools, languages, and services.
 ### GitHub
 
 - [Docs](https://docs.github.com/llms.txt)
+
+### Playwright
+
+- `playwright--cli --help` and `playwright-cli --help <command>`
+
+- [CLI Docs](https://github.com/microsoft/playwright.dev/tree/main/agent-cli)
+- [CLI Docs Index](https://github.com/microsoft/playwright.dev/blob/main/sidebarAgentCli.js)
+- [CLI Command Reference](https://github.com/microsoft/playwright.dev/blob/main/agent-cli/capabilities.mdx)
+- [CLI Reference Guides](https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli/references)
+
+- [Page API Reference](https://github.com/microsoft/playwright/blob/main/docs/src/api/class-page.md) for `run-code` snippets
 
 ### Rust
 
