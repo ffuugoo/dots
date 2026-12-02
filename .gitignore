@@ -4,7 +4,7 @@
 /.codex/
 
 .zed/
-.worktrees/
+.worktree/
 
 *.sublime-project
 *.sublime-workspace
