@@ -1,10 +1,10 @@
-declare LOCAL=~/.local/bin:~/.cargo/bin:~/Library/Python/3.14/bin:~/.local/npm/bin
+declare LOCAL=~/.local/bin:~/.cargo/bin:~/Library/Python/3.15/bin:~/.local/npm/bin
 
 declare ORBSTACK=~/.orbstack/bin
 
 declare BREW=/opt/homebrew
 declare RUST=$BREW/opt/rustup/bin
-declare PYTHON=$BREW/opt/python/bin:$BREW/opt/python/libexec/bin
+declare PYTHON=$BREW/opt/python@3/bin:$BREW/opt/python@3/libexec/bin
 declare MAKE=$BREW/opt/make/libexec/gnubin
 
 export PATH=$LOCAL:$ORBSTACK:$RUST:$PYTHON:$MAKE:$PATH
