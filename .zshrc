@@ -211,6 +211,6 @@ if [[ -v terminfo[smkx] && -v terminfo[rmkx] ]]; then
     function zle-line-finish { echoti rmkx } && zle -N zle-line-finish
 fi
 
-
+alias clear="printf '\033[H\033[2J\033[3J'"
 alias less="less -FR"
 alias ls="ls --color=auto"
