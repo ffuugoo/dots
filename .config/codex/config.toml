@@ -1,4 +1,4 @@
-model = "gpt-6.1-sol"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "medium"
 model_context_window = 500000
 model_auto_compact_token_limit = 450000
@@ -33,11 +33,11 @@ status_line_use_colors = true
 show_tooltips = false
 screen_reader_detection_done = true
 
+[notice]
+hide_rate_limit_model_nudge = true
+
+[realtime]
+voice = "cove"
+
 [projects."/Users/ffuugoo/.dots"]
-trust_level = "trusted"
-
-[projects."/Users/ffuugoo/Developer/dev-dungeon"]
-trust_level = "trusted"
-
-[projects."/Users/ffuugoo/Developer/qdrant"]
 trust_level = "trusted"

@@ -1,9 +1,15 @@
 {
-  "model": "opus[1m]",
-  "effortLevel": "high",
+  "model": "opus",
+
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
 
   "disableClaudeAiConnectors": true,
   "switchModelsOnFlag": false,
+  "idleCompaction": false,
 
   "permissions": {
     "defaultMode": "dontAsk",
@@ -17,7 +23,7 @@
 
     "failIfUnavailable": true,
 
-    "autoAllowBashIfSandboxed": false,
+    "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [],
 
