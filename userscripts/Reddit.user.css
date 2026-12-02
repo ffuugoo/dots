@@ -1,20 +1,46 @@
 /* ==UserStyle==
 @name        Reddit
 
-@version     0.1
+@version     0.2
 @updateURL   https://github.com/ffuugoo/dots/raw/refs/heads/main/userscripts/Reddit.user.css
 
 @match       https://www.reddit.com/*
 ==/UserStyle== */
 
-advertise-button,
+/* Header: hide the advertising shortcut. */
+advertise-button {
+    display: none !important;
+}
+
+/* Post and comment actions: hide awards and Share buttons in the page DOM.
+   Target the dropdown's button too: its shadow styles can force the host
+   to display: contents even when the page sets display: none !important.
+   Hydrated feed posts put Share inside a shadow root without exporting the
+   button part, so page CSS cannot hide that version of the button. */
 award-button,
-faceplate-dropdown-menu[slot="ssr-share-button"],
-shreddit-comment-share-button,
+[slot="ssr-share-button"],
+[slot="ssr-share-button"] > button,
+shreddit-comment-share-button
+{
+    display: none !important;
+}
+
+/* Left navigation: hide Games and the separator after it. */
 faceplate-tracker[noun="games_drawer"],
-nav[aria-label="Primary"] > hr:nth-of-type(2),
-nav[aria-label="Primary"] > hr:nth-of-type(4),
+nav[aria-label="Primary"] > faceplate-tracker[noun="games_drawer"] + hr
+{
+    display: none !important;
+}
+
+/* Left navigation: hide Resources and its preceding separator.
+   Lazy-loading elements can sit between the separator and the Resources nav. */
 nav[aria-label="Reddit resources"],
+nav[aria-label="Primary"] > hr:has(~ nav[aria-label="Reddit resources"]):not(:has(~ hr))
+{
+    display: none !important;
+}
+
+/* Right sidebar: hide the achievements entry point and legal links. */
 achievements-entrypoint,
 div.legal-links
 {

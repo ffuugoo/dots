@@ -1,17 +1,26 @@
 /* ==UserStyle==
 @name        Instagram
 
-@version     0.1
+@version     0.2
 @updateURL   https://github.com/ffuugoo/dots/raw/refs/heads/main/userscripts/Instagram.user.css
 
 @match       https://www.instagram.com/*
 ==/UserStyle== */
 
-div:has(> span > div > a[href="/reels/"]),
+/* Navigation: hide the Reels entry and its wrapper so it leaves no empty row. */
+div:has(> span > div > a[href="/reels/"]) {
+    display: none !important;
+}
+
+/* Hide links to Meta AI, AI Studio and Threads, including links in menus. */
 a[href^="https://www.meta.ai/"],
 a[href^="https://aistudio.instagram.com/"],
-a[href^="https://www.threads.com/"],
-div:has(> div > div > nav > ul > li > a[href="https://about.instagram.com/"])
+a[href^="https://www.threads.com/"]
 {
+    display: none !important;
+}
+
+/* Hide the footer with company, help, legal and language links. */
+footer:has(a[href="https://about.instagram.com/"]) {
     display: none !important;
 }

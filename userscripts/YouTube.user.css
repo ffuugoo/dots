@@ -1,59 +1,59 @@
 /* ==UserStyle==
 @name        YouTube
 
-@version     0.1
+@version     0.2
 @updateURL   https://github.com/ffuugoo/dots/raw/refs/heads/main/userscripts/YouTube.user.css
 
 @match       https://*.youtube.com/*
 ==/UserStyle== */
 
-ytm-app:has(ytm-feed-filter-chip-bar-renderer) {
-    padding-top: 0px !important;
-}
+/* Desktop: Header */
 
-ytd-rich-item-renderer[rendered-from-rich-grid] {
-    --ytd-rich-grid-item-margin: 20px !important;
-    --ytd-rich-grid-gutter-margin: 0px !important;
-}
-
-ytm-feed-filter-chip-bar-renderer,
-ytm-rich-section-renderer,
-ytm-item-section-renderer:has(ytm-reel-shelf-renderer),
-ytm-pivot-bar-item-renderer:has(.pivot-shorts),
-ytm-subscribe-button-renderer,
-ytm-video-description-header-renderer div.clickable-metadata,
-ytm-video-description-infocards-section-renderer,
-ytm-item-section-renderer:has(a[href="/feed/podcasts"]),
-ytm-item-section-renderer:has(a[href^="/feed/storefront"]),
-ytm-item-section-renderer:has(a[href="/premium"]),
-ytm-item-section-renderer:has(a[href^="https://support.google.com/youtube/"])
-{
-    display: none !important;
-}
-
+/* Keep the header background at the masthead height after hiding feed filters. */
 #frosted-glass {
     height: 56px !important;
 }
 
-ytd-masthead #country-code,
+/* Hide the logo's country code, voice search and the Create button. */
+ytd-topbar-logo-renderer #country-code,
 ytd-masthead #voice-search-button,
 ytd-masthead ytd-button-renderer:has(button[aria-label="Create"])
 {
     display: none !important;
 }
 
-ytd-topbar-logo-renderer #country-code,
+
+/* Desktop: Navigation */
+
+/* Hide Shorts, You, upload/podcast shortcuts and All subscriptions.
+   Titles are the English labels shown in the guide. */
 ytd-guide-entry-renderer:has(a[title="Shorts"]),
 ytd-guide-entry-renderer:has(a[title="You"]),
 ytd-guide-entry-renderer:has(a[title="Your videos"]),
 ytd-guide-entry-renderer:has(a[title="Your podcasts"]),
-ytd-guide-entry-renderer:has(a[title="All subscriptions"]) > h3:has(> #guide-section-title),
-ytd-guide-section-renderer:nth-child(2) > h3:has(> yt-formatted-string),
-ytd-guide-entry-renderer #newness-dot,
-ytd-guide-entry-renderer:has(a[title="All subscriptions"]),
-ytd-guide-section-renderer:has(a[title="Music"]), /* Explore */
-ytd-guide-section-renderer:has(a[title="Movies"]), /* Explore */
-ytd-guide-section-renderer:has(a[title="YouTube Premium"]), /* More from YouTube */
+ytd-guide-entry-renderer:has(a[title="All subscriptions"])
+{
+    display: none !important;
+}
+
+/* Hide the subscriptions heading and its new-video dots. Newer guides render
+   the heading as a navigation entry instead of an h3. */
+ytd-guide-entry-renderer[is-header]:has(a[href="/feed/subscriptions"]),
+ytd-guide-section-renderer:has(a[title="All subscriptions"]) > h3,
+ytd-guide-entry-renderer #newness-dot
+{
+    display: none !important;
+}
+
+/* Hide the Explore and More from YouTube sections. */
+ytd-guide-section-renderer:has(a[title="Music"]),
+ytd-guide-section-renderer:has(a[title="Movies"]),
+ytd-guide-section-renderer:has(a[title="YouTube Premium"])
+{
+    display: none !important;
+}
+
+/* Hide support links, report history and the company/legal footer. */
 ytd-guide-entry-renderer:has(a[title="Report history"]),
 ytd-guide-entry-renderer:has(a[title="Help"]),
 ytd-guide-entry-renderer:has(a[title="Send feedback"]),
@@ -62,34 +62,108 @@ ytd-guide-renderer #footer
     display: none !important;
 }
 
-ytd-mini-guide-entry-renderer[aria-label="Shorts"],
-ytd-mini-guide-entry-renderer[aria-label="You"]
+/* Hide Shorts and You in the compact sidebar too. The labels are on links
+   inside each entry, rather than on the entry renderer itself. */
+ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+ytd-mini-guide-entry-renderer:has(a[title="You"])
 {
     display: none !important;
 }
 
+
+/* Desktop: Feeds and Search */
+
+/* Use 20px spacing between rich-grid video cards, with no outer gutter. */
+ytd-rich-item-renderer[rendered-from-rich-grid] {
+    --ytd-rich-grid-item-margin: 20px !important;
+    --ytd-rich-grid-gutter-margin: 0px !important;
+}
+
+/* Hide the feed filter bar and all rich-section shelves, including promotions,
+   grouped recommendations and the history-off notice on the home page. */
 #header:has(ytd-feed-filter-chip-bar-renderer),
-ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
 ytd-rich-section-renderer,
-ytd-reel-shelf-renderer,
-ytd-video-meta-block ytd-channel-name ytd-badge-supported-renderer
+ytd-reel-shelf-renderer
 {
     display: none !important;
 }
 
-/* View count */
-ytd-video-meta-block #metadata-line > span:nth-of-type(1),
-ytd-video-meta-block #metadata-line > span:nth-of-type(2)::before
+/* Hide channel badges beside video metadata and search-result channel names. */
+ytd-video-meta-block ytd-channel-name ytd-badge-supported-renderer,
+ytd-video-renderer #channel-info ytd-channel-name ytd-badge-supported-renderer
 {
-    
+    display: none !important;
 }
 
+/* Hide expandable chapter and summary panels in search results. */
+#expandable-metadata ytd-expandable-metadata-renderer {
+    display: none !important;
+}
+
+/* Desktop and mobile Shorts shelves also use this grid.
+   Match the Shorts cards so ordinary video shelves remain visible. */
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model) {
+    display: none !important;
+}
+
+
+/* Desktop: Video Pages */
+
+/* Hide Subscribe and Clip without hiding the rest of the video actions. */
 ytd-subscribe-button-renderer,
-yt-button-view-model:has(button[title="Clip"]),
+yt-button-view-model:has(button[title="Clip"])
+{
+    display: none !important;
+}
+
+/* Hide linked metadata above the description, extra description panels
+   (such as products and transcripts), and related-video filter chips.
+   The description text remains available. */
 ytd-watch-info-text yt-formatted-string > a,
 ytd-text-inline-expander div[slot="extra-content"],
-#expandable-metadata ytd-expandable-metadata-renderer,
 yt-related-chip-cloud-renderer
+{
+    display: none !important;
+}
+
+
+/* Mobile: Feeds and Navigation */
+
+/* Remove the space reserved for the hidden feed filter bar. */
+ytm-app:has(ytm-feed-filter-chip-bar-renderer) {
+    padding-top: 0px !important;
+}
+
+/* Hide feed filters, rich-section shelves, older Shorts shelves and the
+   Shorts tab in the bottom navigation. */
+ytm-feed-filter-chip-bar-renderer,
+ytm-rich-section-renderer,
+ytm-item-section-renderer:has(ytm-reel-shelf-renderer),
+ytm-pivot-bar-item-renderer:has(.pivot-shorts)
+{
+    display: none !important;
+}
+
+/* Hide library menu sections containing Podcasts, shopping, Premium or support.
+   Other entries in the same section are hidden too, including Your videos
+   and Feedback in the current layout. */
+ytm-item-section-renderer:has(a[href="/feed/podcasts"]),
+ytm-item-section-renderer:has(a[href^="/feed/storefront"]),
+ytm-item-section-renderer:has(a[href="/premium"]),
+ytm-item-section-renderer:has(a[href^="https://support.google.com/youtube/"])
+{
+    display: none !important;
+}
+
+
+/* Mobile: Video Pages */
+
+/* Hide Subscribe, statistics at the top of the description, and description
+   info cards. */
+ytm-subscribe-button-renderer,
+ytm-video-description-header-renderer div.clickable-metadata,
+ytm-video-description-header-renderer .factoids,
+ytm-video-description-infocards-section-renderer
 {
     display: none !important;
 }

@@ -1,23 +1,46 @@
 /* ==UserStyle==
 @name        Twitter
 
-@version     0.1
+@version     0.2
 @updateURL   https://github.com/ffuugoo/dots/raw/refs/heads/main/userscripts/Twitter.user.css
 
 @match       https://x.com/*
 ==/UserStyle== */
 
+/* Primary navigation: hide Grok, Jobs and paid-account shortcuts.
+   These selectors use the English labels shown by X. */
 nav[aria-label="Primary"] a[aria-label="Grok"],
 nav[aria-label="Primary"] a[aria-label="Jobs"],
 nav[aria-label="Primary"] a[aria-label="Premium"],
-nav[aria-label="Primary"] a[aria-label="Verified Orgs"],
+nav[aria-label="Primary"] a[aria-label="Verified Orgs"]
+{
+    display: none !important;
+}
+
+/* More menu: hide monetization, advertising and starting a Space. */
 [data-testid="Dropdown"] a[href="/i/monetization"],
 [data-testid="Dropdown"] a[href^="https://ads.x.com/"],
-[data-testid="Dropdown"] a[href="/i/spaces/start"],
+[data-testid="Dropdown"] a[href="/i/spaces/start"]
+{
+    display: none !important;
+}
+
+/* Hide the Premium upsell and the entire right sidebar, including trends,
+   account suggestions and search. */
 [data-testid="super-upsell-UpsellButtonRenderProperties"],
-[data-testid="sidebarColumn"],
+[data-testid="sidebarColumn"]
+{
+    display: none !important;
+}
+
+/* Hide the floating Grok and direct-message drawers with their wrappers. */
 div:has(> div > [data-testid="GrokDrawer"]),
-div:has(> div > [data-testid="DMDrawer"]),
+div:has(> div > [data-testid="DMDrawer"])
+{
+    display: none !important;
+}
+
+/* Composer and post actions: hide Grok tools and Share. */
 button[aria-label="Enhance your post with Grok"],
 button[aria-label="Grok actions"],
 button[aria-label="Share post"]
@@ -25,6 +48,7 @@ button[aria-label="Share post"]
     display: none !important;
 }
 
+/* Remove the gap after Bookmark when the following Share button is hidden. */
 div:has(> button[aria-label="Bookmark"]) {
     margin-right: 0px !important;
 }
