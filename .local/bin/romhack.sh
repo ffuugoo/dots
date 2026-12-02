@@ -256,12 +256,13 @@ function cleanup-rom-name {
 
     declare tags=()
 
+    [[ $rom =~ (Disc [0-9]+) ]] && tags+=( $match )
     [[ $rom =~ (Disk [0-9]+) ]] && tags+=( $match )
     [[ $rom =~ (Track [0-9]+) ]] && tags+=( $match )
 
     rom=$(echo $rom | cleanup-rom-name-impl)
 
-    echo ${rom} \(${^tags}\)
+    echo ${rom} \[${^tags}\]
 }
 
 function cleanup-rom-name-impl {
@@ -271,7 +272,7 @@ function cleanup-rom-name-impl {
         -e 's:^The |, The::g' \
         -e 's: - :. :g' \
         -e 's:\(.*\)::g' \
-        -e 's:(Disk|Track) [0-9]+::g' \
+        -e 's:(Disc|Disk|Track) [0-9]+::g' \
         -e 's: +: :g' \
         -e 's:^ +| +$::'
 }
