@@ -146,6 +146,10 @@ or when the user asks about specific options, flags, arguments or edge cases.
 
 Render manpages with `MANWIDTH=100 man $manpage | col -bx`.
 
+If a command contains a sensitive literal, do not print or execute it in that form.
+Restructure it to read the secret from an existing protected source,
+then show the resulting command verbatim.
+
 
 ## Web Access
 
