@@ -50,6 +50,14 @@ only when evaluation order, lifetime, shared use or another concrete constraint 
 Remove words already supplied by the surrounding context, while keeping the meaning clear.
 Name outcomes for what they mean to callers, rather than for the values they contain.
 
+Name an enum variant for what happens next, not for the check that chose it.
+In WAL delta source ranking, `CoversBelowCutoff` named the failed check and read like
+"slightly worse than `Covers`", while the source in fact gets a full shard copy.
+`FullCopy` says what the transfer does.
+Prefer a milder name when it is accurate: `FullCopyWithRepair`, not `FullCopyWithLoss`.
+
+Prefer a named enum over `Result<T, T>`, where nothing says which side means what.
+
 # Tests
 
 Keep fixtures and generated data as small as the tested behavior allows.
@@ -69,6 +77,8 @@ Write for a reader who has the repository and code, but not the conversation tha
 Describe current behavior.
 Retain historical or rejected designs only when they explain a current constraint.
 Document information the signature does not already convey.
+Skip what the domain already implies: a new shard generation has a random id by design,
+so `Generation::new` stays `new`, not `random`.
 State a shared rule once, where it applies to all the relevant code.
 
 ## Explain the Reason
@@ -91,6 +101,85 @@ Say what a lightweight representation stores instead of the omitted state.
 
 Leave out facts that do not explain the behavior at that location,
 even when those facts are true.
+
+Show a surprising case with a small value, then stop at the premise the fix needs.
+The first version of this comment said only "merge into empty metadata,
+so nulls are not stored". A later draft also said that replaying the update
+then removes `b`. That's true, but this code doesn't need it:
+
+```rust
+// Metadata update is merged into existing metadata, and a `null` value removes its key.
+//
+// If collection has no metadata yet, saving the update as is would store `null` values:
+// `{"a": 1, "b": null}` would be saved with `"b": null`.
+// Merging into empty metadata removes `null` values on the first update too.
+```
+
+## Write Steps, Not Summaries
+
+When behavior depends on the order of writes or on a version, write the comment as steps:
+what the operation does, in which order, and what that order lets the code conclude.
+Put each part directly above the branch it explains, with no blank line before the code.
+
+Name the operation and its effects in full ("transfer start operation",
+"destination replica state"). Don't shorten them into nouns such as "a start"
+or "an applied start": a sentence built from those is hard to follow.
+
+Before, one dense block above the first branch:
+
+```rust
+// A start registers the transfer last, so a registered transfer means an applied start.
+// Peers before `REGISTER_TRANSFER_LAST_FROM_VERSION` register it before setting the
+// destination state, a crash in between leaves the start incomplete.
+if self.all_peers_at_version(&REGISTER_TRANSFER_LAST_FROM_VERSION) {
+```
+
+After, as the user rewrote it, one block per branch:
+
+```rust
+// When transfer start operation is applied it does two actions (that matter for this check):
+// set destination replica state (e.g., to `Partial`) and register shard transfer.
+//
+// Since `REGISTER_TRANSFER_LAST_FROM_VERSION` it sets replica state first
+// and registers transfer last.
+//
+// So if transfer is registered, operation is already applied completely.
+if self.all_peers_at_version(&REGISTER_TRANSFER_LAST_FROM_VERSION) {
+    return true;
+}
+
+// Before `REGISTER_TRANSFER_LAST_FROM_VERSION` it registered transfer first
+// and set replica state last.
+//
+// So if an older peer crashed in between these two steps, the transfer is registered,
+// but replica state might not be set yet.
+//
+// We need to check if replica is in transfer-related state,
+// and re-apply the operation if it's not.
+let destination_shard_id = transfer.to_shard_id.unwrap_or(transfer.shard_id);
+```
+
+The same goes for a doc comment. The user replaced "Replay of a start that a crash
+interrupted must complete it. A repeated start must be rejected." with a plain
+"Check if a transfer start operation is already applied in full".
+
+## Break Lines at Clauses
+
+Break comment lines at sentence or clause boundaries, even when that leaves short lines.
+Don't fill each line to the width. Stay within the width the surrounding code uses,
+usually 100 columns.
+
+```rust
+// Only a forward sync, or a reader with unknown history, can be up to date.
+// On a rewind or a full sync, the reader has data this shard doesn't,
+// either data above the fork point or the whole shard.
+// The reader drops that data when it recovers a snapshot,
+// so it needs one even if its filtered manifest matches this shard's.
+```
+
+The last two lines replaced "Only a snapshot makes the reader drop that data, even if
+its filtered manifest matches this shard's", which the user found too hard to read.
+The reader is the actor, so it is the subject.
 
 ## Match the Code
 
@@ -131,6 +220,21 @@ Preserve every necessary premise when condensing an explanation.
 When reviewing wording, separate semantic problems from grammar and style.
 Report meaning errors explicitly instead of silently treating them as prose cleanup.
 
+# Log and Error Messages
+
+Write each message so it makes sense in a log, without the code next to it.
+Start with what happened, then add identifiers as trailing `key=value` fields.
+
+- `Unexpected entry type: {ty:?}` became
+  `Unexpected consensus entry type {ty:?} index={entry_index}`
+- `Applying consensus entry index={entry_index} took {elapsed:?}, blocking the consensus
+  thread` became `Consensus thread blocked for {elapsed:?} while applying consensus entry
+  index={entry_index}`
+- `Applying {unapplied} committed consensus entries left unapplied` made sense only next to
+  the comment above it. It became `Applying {unapplied} consensus entries, starting at
+  index={first_unapplied}, that were committed but not applied before Qdrant or the
+  consensus thread stopped`
+
 # Checking the User's Edits
 
 The user often edits comments and docs by hand, then asks to "check my edits",
@@ -146,7 +250,15 @@ For a problem with meaning, such as a wrong claim, a missing step or a term used
 differently than in the code, explain it and propose a fix instead of rewriting silently.
 Then list what changed, briefly.
 
-Break comment lines at the width the surrounding code uses, usually 100 columns,
-at sentence or clause boundaries.
+Judge a phrase at the level of the comment, not the literal code.
+"Re-apply the operation if it's not" is accurate when the method returns `false`
+and the planner then plans the operation again.
+Don't object that the method itself applies nothing.
+
+Mention an optional fix, such as a missing article, once.
+Don't repeat it in every later check the user asks for.
+
+Break lines as in "Break Lines at Clauses". The user may keep a line one column over
+on purpose; leave it once they say so.
 When the user asks to match another comment ("word it like the other callers"),
 reuse that comment's structure and terms.

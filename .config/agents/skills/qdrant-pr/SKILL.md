@@ -93,6 +93,27 @@ Added:
   this work.
 - **Added**: only when the PR adds API fields, RPCs, config, staging operations or
   persisted files. One line each.
+- **Per-commit items**: for a series of small, independent fixes, the commit list can
+  carry the explanation instead of the summary. Give each item what was wrong, what it
+  caused, and why the change is safe, as one plain claim. Leave out the code paths and
+  links behind that claim; reviewers can ask. Items the user approved:
+
+  ```markdown
+  - [AI] Reject empty replica lists in shard key placement. Planning rejected an empty
+    placement but accepted `[[1], []]`, which creates a shard with no replicas. The API
+    never proposes such a placement.
+  - [AI] Validate the target shard when starting resharding of a collection with auto
+    sharding. Starting resharding accepted any target shard. Finishing and aborting
+    resharding set the shard count based on the target shard ID, and panic when it is 0.
+    The API sets the target shard correctly when starting resharding.
+  - [AI] Remove leftovers of deleted collections on startup. A crash during collection
+    deletion could leave the directory in `storage/.deleted` for good. Qdrant now deletes
+    `.deleted` and temp directories on startup, before loading collections.
+  ```
+
+  When the bug comes from a check or a default, show it as code and give a small
+  example: "updating a collection without metadata with `{"a": 1, "b": null}` stored
+  `{"a": 1, "b": null}`".
 - **Commits**: required by `docs/CONTRIBUTING.md#contributing-with-ai`.
   List the commits oldest first with `[AI]` or `[manual]`,
   or write "All commits are [AI]." when they all are.

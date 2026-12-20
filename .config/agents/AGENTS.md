@@ -42,6 +42,12 @@ Vary sentence length. Short sentences are good. Not everything needs three claus
 Say who does what: the real actor as the subject, the action as the verb.
 "We changed the design in two ways" instead of "the corrections shape the design".
 "The machine outputs X" instead of "the machine's primary output is X".
+"The reader drops that data when it recovers a snapshot"
+instead of "only a snapshot makes the reader drop that data".
+
+Keep a verb next to its object. "A shard snapshot sends writes that arrive while it runs
+into a temporary segment" reads as "runs into" until the last word.
+Say instead: "While a shard snapshot runs, it sends new writes into a temporary segment."
 
 Make the central claims the easiest sentences to read.
 State a mechanism as steps in the order they happen:
@@ -56,6 +62,11 @@ Prefer one concrete consequence over a general principle.
 instead of "chosen so the assertions discriminate".
 "We can update live clusters without migration" instead of "applying is node-local".
 
+When a short expression is the mechanism, show it.
+"Each peer resolved it as `initial_state.unwrap_or(default_state)`,
+and `default_state` differs between versions"
+instead of "each peer resolved a missing initial state from the peer versions it knew".
+
 Default to prose for explanation.
 Lists are fine when the content is a list: steps, changed files, options.
 But don't turn an explanation that fits in two sentences into a list.
@@ -67,6 +78,10 @@ Avoid figurative vocabulary (shape, seam, thread, lineage, load-bearing; reach-y
 and stock idioms ("did not survive contact with", "learned the hard way")
 unless it's clearly the best phrasing for the point, not just a more interesting one.
 Aim for a smart person talking normally, not an essayist reaching for texture.
+
+Don't stack modifiers into a noun phrase. A longer, explicit phrase is better:
+"Validate the target shard when starting resharding of a collection with auto sharding",
+not "Validate auto-sharding resharding target when starting resharding".
 
 When revising or extending a document, reuse its vocabulary.
 Don't introduce a synonym for something it already names ("actions" doesn't become "verbs"),

@@ -45,6 +45,18 @@ Keep the nested types when their meaning is clear.
 Derive `Debug` on plain-data types by default.
 Add `Clone` when copying those values is useful.
 
+Wrap a single value in a tuple newtype, `struct ShardGenerations(Vec<Generation>)`,
+not a struct with one named field that makes callers write `generations.generations`.
+Use the type's own methods, such as `is_empty`, instead of reaching into its field.
+
+With `anyhow`, write `with_context(|| format!(...))`, not `context(format!(...))`,
+so the message is formatted only on error.
+
+Prefer the code that states the rule over a faster one that relies on an invariant
+when the collection is small. For at most 16 generations,
+`filter(|generation| generation.start < version)` reads as the doc comment does;
+`partition_point` must be read as a binary search over sorted starts.
+
 ### Intermediate Values
 
 Construct a nontrivial value in a named local before inserting it, wrapping it in `Some`,
@@ -54,6 +66,18 @@ When a multiline lookup returns an `Option`, finish the lookup first,
 then unwrap it with `let ... else`.
 
 Name a multiline expression before using it in control flow.
+
+When reading several values under one lock guard, bind each to a named local
+and return the names, instead of a tuple of field accesses:
+
+```rust
+let (commit, last_applied) = {
+    let persistent = self.persistent.read();
+    let commit = persistent.state.hard_state.commit;
+    let last_applied = persistent.last_applied_entry();
+    (commit, last_applied)
+};
+```
 
 Name resolved defaults and derived flags before branching on them.
 Do not repeat a long field-access or fallback expression in a condition.

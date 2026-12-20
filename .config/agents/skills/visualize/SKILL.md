@@ -32,6 +32,15 @@ exact.
 Draw only what the question needs. After the drawing, add a few lines that say what
 to notice in it. Don't repeat the drawing in prose.
 
+The user often shows these to colleagues. Leave out wording that hints at a mechanism
+the code doesn't have: "W1 numbers them under its generation" made readers ask whether
+the generation is stored in the WAL. "W1 and W2 are now at version 120" is enough.
+
+Write a rule as steps the reader can follow, not as a definition.
+"Find the next generation after the shared one on each replica, if there is one,
+and take the lower of their start versions"
+instead of "the fork point is where the generation ends".
+
 Example, a sequence with a failure:
 
 ```text
