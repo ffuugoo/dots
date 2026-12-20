@@ -1,0 +1,2 @@
+install: --no-build-extension --no-install-plugin
+update: --no-build-extension --no-install-plugin
