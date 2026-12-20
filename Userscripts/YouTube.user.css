@@ -30,16 +30,17 @@ ytd-masthead ytd-button-renderer:has(button[aria-label="Create"])
 ytd-guide-entry-renderer:has(a[title="Shorts"]),
 ytd-guide-entry-renderer:has(a[title="You"]),
 ytd-guide-entry-renderer:has(a[title="Your videos"]),
-ytd-guide-entry-renderer:has(a[title="Your podcasts"]),
-ytd-guide-entry-renderer:has(a[title="All subscriptions"])
+ytd-guide-entry-renderer:has(a[title="Your podcasts"])
 {
     display: none !important;
 }
 
 /* Hide the subscriptions heading and its new-video dots. Newer guides render
    the heading as a navigation entry instead of an h3. */
+/*
 ytd-guide-entry-renderer[is-header]:has(a[href="/feed/subscriptions"]),
 ytd-guide-section-renderer:has(a[title="All subscriptions"]) > h3,
+*/
 ytd-guide-entry-renderer #newness-dot
 {
     display: none !important;
@@ -123,6 +124,10 @@ ytd-watch-info-text yt-formatted-string > a,
 ytd-text-inline-expander div[slot="extra-content"],
 yt-related-chip-cloud-renderer
 {
+    display: none !important;
+}
+
+#teaser-carousel {
     display: none !important;
 }
 
