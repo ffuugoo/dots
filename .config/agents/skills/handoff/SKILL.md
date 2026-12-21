@@ -22,7 +22,7 @@ Define each term at first use or use the project's own terms.
 Ask the user which agent it is for, if the request doesn't say.
 
 - **Local session** (Claude Code or Codex in the same repo): has the repo, the planning
-  directories and `~/Developer/qdrant-cluster-manager`. Point it at files instead of
+  directories in `AI/` and `~/Developer/qdrant-cluster-manager`. Point it at files instead of
   copying them. Give paths relative to the repo root
 - **Qdrant's internal agent**: reads most Qdrant repositories, including cloud and testing
   setup, and can run tests. It sees code, not production data,
@@ -67,5 +67,5 @@ then open questions. Leave out the order this session found things in.
 ## Where It Goes
 
 Print short prompts in chat inside a fenced block, so the user can copy them with `/copy`.
-Write long prompts and reports to the planning directory, as `<topic>-prompt.md` or
-`<topic>-report.md` (see the `qdrant-dev` skill), and give the path.
+Write long prompts and reports to the planning directory, as `AI/<topic>/<topic>-prompt.md`
+or `AI/<topic>/<topic>-report.md` (see the `tend` skill), and give the path.

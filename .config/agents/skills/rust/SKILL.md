@@ -23,9 +23,6 @@ For Rust Reference and Rustonomicon use [`Docs`](../docs/SKILL.md) skill.
 
 Keep a type's primary implementation close to its definition.
 
-Keep execution order visible in source order. Compute a value immediately before the step
-that consumes it, unless earlier evaluation is required for correctness.
-
 Separate distinct logical steps with a blank line: lookup, validation, construction,
 mutation and return. Keep tightly related statements together.
 
@@ -41,6 +38,7 @@ Use a descriptive type alias when several related signatures repeat the same mea
 
 Prefer a named enum when nested wrappers such as `Option<Result<T, E>>` obscure distinct outcomes.
 Keep the nested types when their meaning is clear.
+Prefer a named enum over `Result<T, T>`, where nothing says which side means what.
 
 Derive `Debug` on plain-data types by default.
 Add `Clone` when copying those values is useful.
@@ -127,6 +125,8 @@ constructs a nontrivial value, or marks a distinct execution step.
 
 Follow style of existing code and `rustfmt.toml`.
 Format Rust code with `cargo +nightly fmt`.
+When `rustfmt.toml` uses nightly-only options,
+stable `cargo fmt --check` reports false diffs in files nobody touched.
 
 
 ## Validation

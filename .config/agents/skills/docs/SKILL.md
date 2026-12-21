@@ -22,8 +22,11 @@ MANWIDTH=100 man <page> | col -bx
 
 ## Web Pages
 
-Prefer `WebFetch` tool when available, it handles HTML-to-text conversion and follows redirects.
-Otherwise fallback to `curl`. If needed, convert HTML to GitHub-flavored Markdown with `pandoc`.
+To answer a question about a page, use the `WebFetch` tool,
+or the `web-fetch` agent when the tool isn't available.
+Both answer from the page instead of returning it verbatim.
+To read the exact text, fetch the page with `curl`
+and convert HTML to GitHub-flavored Markdown with `pandoc`.
 
 ```zsh
 curl -sL <url> | pandoc --from html --to gfm --wrap none
@@ -96,7 +99,7 @@ Where to find documentation for specific tools, languages, and services.
 
 ### Playwright
 
-- `playwright--cli --help` and `playwright-cli --help <command>`
+- `playwright-cli --help` and `playwright-cli --help <command>`
 
 - [CLI Docs](https://github.com/microsoft/playwright.dev/tree/main/agent-cli)
 - [CLI Docs Index](https://github.com/microsoft/playwright.dev/blob/main/sidebarAgentCli.js)
@@ -119,6 +122,8 @@ Where to find documentation for specific tools, languages, and services.
 - [Index](https://github.com/rust-lang/rust-analyzer/blob/master/docs/book/src/SUMMARY.md)
 
 ### Qdrant
+
+Prefer the `qdrant-docs` MCP tools (`search_docs`, `get_page`) when they are available.
 
 - [Docs](https://qdrant.tech/documentation/index.md)
 - [API Reference](https://api.qdrant.tech/llms.txt)

@@ -165,6 +165,9 @@ If a command contains a sensitive literal, do not print or execute it in that fo
 Restructure it to read the secret from an existing protected source,
 then show the resulting command verbatim.
 
+In projects that don't allow Bash outright, Claude Code asks for permission
+on commands with shell variables or loops. Write such commands with literal values.
+
 
 ## Web Access
 
@@ -188,8 +191,11 @@ such as logging in or completing CAPTCHAs or other human-verification checks.
 The user can complete these checks when needed.
 
 
-## `AGENTS.md` and `CLAUDE.md`
+## `AGENTS.md`, `CLAUDE.md` and Skills
 
 `AGENTS.md`/`CLAUDE.md` is likely a symlink into `~/.dots` directory.
 Resolve it with `readlink -f` before writing,
 and edit the resolved target, not the symlink path.
+
+Agent skills live in `~/.agents/skills`, shared by all agents (a symlink into `~/.dots`).
+When installing or updating skills with `gh skill`, always pass `--dir ~/.agents/skills`.

@@ -3,7 +3,7 @@ name: visualize
 description: >-
   Use when the user asks to visualize, draw or diagram something: cluster or shard state,
   a protocol, a sequence of operations, a bug scenario or a failure, or how two versions
-  behave differently
+  behave differently. Also use for artifacts and pages that explain code or a mechanism
 ---
 
 # Visualize 🎨
@@ -51,3 +51,17 @@ step 3  restart
 step 4  B@tick 7 ───────────────▶ applies B@tick 7 ─────▶ applies B@tick 7
         A exists only on peer 1: an orphan operation
 ```
+
+
+## Artifacts
+
+Artifacts and pages that explain code, a mechanism or design options use a calm style,
+not the bold poster palettes that artifact design guidance suggests:
+
+- IBM Plex Sans and Mono, with Plex Sans Condensed for headings
+- A light grey page (`#f4f5f8`, dark `#101217`) with white bordered panels, 8–10px radius
+- Muted grey secondary text and one accent color, crimson `#d2234a`
+- A color for each kind of entity, such as clocks or peers
+
+The model page is "WAL Delta Transfer" (https://claude.ai/artifact/YHHSHo6PNz3mcFk83sqohM).
+Bold palettes are fine only for slides meant to impress.

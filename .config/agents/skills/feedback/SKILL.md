@@ -1,5 +1,5 @@
 ---
-name: pr-feedback
+name: feedback
 description: >-
   Use when asked to check, triage, fix, reply to, resolve or hide review comments on a GitHub
   PR, especially CodeRabbit (`coderabbitai`) reviews. Takes an optional PR number or URL
@@ -24,7 +24,7 @@ The PR is the one given in the arguments, or else the PR of the current branch.
 Fetch review threads and review bodies:
 
 ```zsh
-zsh ~/.agents/skills/pr-feedback/threads.sh [<pr>] [--all]
+zsh ~/.agents/skills/feedback/threads.sh [<pr>] [--all]
 ```
 
 It prints unresolved threads with their comments, and reviews that are not hidden,
@@ -56,10 +56,8 @@ The user often follows up with "visualize this"; see the `visualize` skill.
 
 ## Fix
 
-Fix only what the user approved.
-Land each fix as a fixup into the commit that introduced the issue,
-or as a plain commit if the issue predates the branch (see the `git` skill).
-Don't autosquash and don't push unless asked. Report the new commits.
+Fix only what the user approved, as "Fixes on a Branch Under Review" in the `dev` skill
+describes. Don't autosquash and don't push unless asked. Report the new commits.
 
 
 ## Close Out
@@ -72,7 +70,7 @@ what changed and in which commit (short hash), or why the code stays as it is.
 Write the body to a file so shell quoting can't break it:
 
 ```zsh
-gh api repos/qdrant/qdrant/pulls/<pr>/comments/<comment-id>/replies \
+gh api repos/{owner}/{repo}/pulls/<pr>/comments/<comment-id>/replies \
   -F body=@reply.md --jq .html_url
 ```
 
@@ -100,4 +98,4 @@ gh api graphql -f query='mutation($id: ID!) {
 For a suggestion the user said to ignore, post no reply.
 Resolve or hide it only if the user asked to.
 
-When the change affects what the PR description says, update it with the `qdrant-pr` skill.
+When the change affects what the PR description says, update it with the `pr` skill.

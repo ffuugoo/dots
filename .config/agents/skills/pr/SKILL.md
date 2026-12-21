@@ -1,11 +1,11 @@
 ---
-name: qdrant-pr
+name: pr
 description: >-
-  Use when pushing a Qdrant branch, opening a draft PR, writing or updating a PR description,
-  or rebasing a PR branch onto `dev` and force-pushing
+  Use when pushing a branch, opening a draft PR, writing or updating a PR description,
+  or rebasing a PR branch and force-pushing
 ---
 
-# Qdrant PR 🚢
+# PR 🚢
 
 Typical requests:
 
@@ -16,28 +16,23 @@ Typical requests:
 
 Do what was asked and stop. "Don't push yet" means stop after the rebase or commit.
 
+The project skill (for Qdrant, the `qdrant-dev` skill) or the repo's contributing guide
+gives the base branch, the checks to run and what the description must contain.
+
 
 ## Rebase
 
-Rebase onto fresh `dev` before the first push, and whenever asked.
+Rebase onto the fresh base branch before the first push, and whenever asked.
 Use the `git` skill for the commands and for stacked branches.
-A stacked PR targets its parent branch, not `dev`.
+A stacked PR targets its parent branch, not the base branch.
 
 
 ## Check
 
-Run checks at the head only, not per commit. CI runs the full test suite.
+Before the push, run the project's format and lint commands at the head.
+Skip tests unless asked; CI runs them.
 
-```zsh
-cargo +nightly fmt --all
-cargo clippy --workspace --all-targets -- -D warnings
-```
-
-Add `--features staging` to clippy when the branch touches code behind that feature.
-Skip tests unless asked.
-Skip `sg scan` unless asked; CI runs it.
-
-If fmt or clippy fixes are needed, commit them as fixups into the commits that introduced
+If format or lint fixes are needed, commit them as fixups into the commits that introduced
 the problem and autosquash; they are part of making the series correct, not a review change.
 
 
@@ -50,7 +45,7 @@ After a rebase or autosquash: `git push --force-with-lease`.
 ## Open a Draft PR
 
 ```zsh
-gh pr create --repo qdrant/qdrant --draft --base dev --head <branch> \
+gh pr create --draft --base <base> --head <branch> \
   --title '<title>' --body-file <scratchpad>/pr-body.md
 ```
 
@@ -76,22 +71,12 @@ Added:
 
 - `tagged_records` in the internal `GetShardRecoveryPointResponse`
 - `untagged_update` staging operation, for tests
-
-- [AI] Rank the sources of a WAL delta without reading their WALs
-- [manual] Rename `first_index` to `tagged_from`
-
-<details>
-<summary>Prompts</summary>
-
-> Let's plan an improvement for WAL delta transfer. ...
-
-</details>
 ```
 
 - **Summary**: one paragraph with the problem and what changes. Split into two when
-  "before" and "now" read better apart. Write it for a reviewer who knows Qdrant but not
-  this work.
-- **Added**: only when the PR adds API fields, RPCs, config, staging operations or
+  "before" and "now" read better apart. Write it for a reviewer who knows the project but
+  not this work.
+- **Added**: only when the PR adds API fields, RPCs, config, test-only operations or
   persisted files. One line each.
 - **Per-commit items**: for a series of small, independent fixes, the commit list can
   carry the explanation instead of the summary. Give each item what was wrong, what it
@@ -99,14 +84,14 @@ Added:
   links behind that claim; reviewers can ask. Items the user approved:
 
   ```markdown
-  - [AI] Reject empty replica lists in shard key placement. Planning rejected an empty
+  - Reject empty replica lists in shard key placement. Planning rejected an empty
     placement but accepted `[[1], []]`, which creates a shard with no replicas. The API
     never proposes such a placement.
-  - [AI] Validate the target shard when starting resharding of a collection with auto
+  - Validate the target shard when starting resharding of a collection with auto
     sharding. Starting resharding accepted any target shard. Finishing and aborting
     resharding set the shard count based on the target shard ID, and panic when it is 0.
     The API sets the target shard correctly when starting resharding.
-  - [AI] Remove leftovers of deleted collections on startup. A crash during collection
+  - Remove leftovers of deleted collections on startup. A crash during collection
     deletion could leave the directory in `storage/.deleted` for good. Qdrant now deletes
     `.deleted` and temp directories on startup, before loading collections.
   ```
@@ -114,28 +99,10 @@ Added:
   When the bug comes from a check or a default, show it as code and give a small
   example: "updating a collection without metadata with `{"a": 1, "b": null}` stored
   `{"a": 1, "b": null}`".
-- **Commits**: required by `docs/CONTRIBUTING.md#contributing-with-ai`.
-  List the commits oldest first with `[AI]` or `[manual]`,
-  or write "All commits are [AI]." when they all are.
-  Leave the list out when the user asks for no commit list.
-- **Prompts**: the user's prompts that led to the commits, quoted, in a collapsed block.
-  Group them by commit range when that helps. Skip the user's small follow-ups
-  ("ok, do it", "push") and keep the ones that set direction.
-  If the work spans earlier sessions, find the prompts in the session transcripts under
-  `~/.claude/projects/<project-dir>/*.jsonl`.
+- Add what the project requires, such as a commit list.
 - End with the attribution line, if the session gives one.
 
 Leave out the PR template checklist.
-
-Mark a commit `[AI]` when its message has a `Co-Authored-By: Claude` trailer:
-
-```zsh
-git log --reverse --format=%H <base>.. | while read -r hash; do
-  declare tag=manual
-  git log -1 --format=%B $hash | rg -q '^Co-Authored-By: Claude' && tag=AI
-  print -- "- [$tag] $(git log -1 --format=%s $hash)"
-done
-```
 
 
 ## Update a Description

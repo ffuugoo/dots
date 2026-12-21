@@ -1,16 +1,19 @@
 ---
 name: git
 description: >-
-  Use when committing, staging, rebasing, reordering or squashing commits, making fixup
-  commits, managing stacked branches or worktrees, or when exact Git behavior matters
+  Use when staging or committing changes, rebasing, reordering or squashing commits,
+  making fixup commits, managing stacked branches or worktrees, when exact Git behavior matters,
+  or when `fetch`, `pull` or `push` fails on SSH key access.
 ---
 
 # Git 🌳
 
+This skill covers the Git commands.
+The `dev` skill decides what goes into a commit and when to commit.
+
 ## Man Pages
 
-When exact behavior matters, pick the page from [INDEX.md](INDEX.md)
-and render it with `MANWIDTH=100 man <page> | col -bx`.
+When exact behavior matters, pick the page from [INDEX.md](INDEX.md).
 
 
 ## Before Changing Anything
@@ -21,8 +24,8 @@ so a branch name from earlier in the session may be wrong.
 
 Stage the exact paths a commit is about: `git add path/a.rs path/b.rs`.
 Never use `git add -A`, `git add .` or `git add <dir>`.
-The tree holds untracked scratch that must stay out of commits:
-`WIP/`, `*.bak.rs`, `*.wip.rs` and planning directories such as `consensus/`.
+The tree might hold untracked scratch that must stay out of commits:
+planning files and directories such as `AI/`, `WIP/`, `*.bak.rs` and `*.wip.rs`.
 Before committing, check `git status --short` and confirm the staged set matches the subject.
 
 The user often has their own edits in the tree, staged or unstaged.
@@ -31,43 +34,16 @@ If they clearly belong to the change being committed, say so and ask,
 or include them when the user said to.
 
 
-## Review Modes
-
-The user picks how a change lands. Common phrasings:
-
-- "keep it unstaged", "let me review": edit the files, don't stage or commit
-- "commit, don't push": commit, then stop and report the commit
-- "do the edits unstaged, I staged mine": the user's edits are in the index;
-  `git diff` shows only your edits, so the user can review them separately
-- "check my edits": see the `dev` skill
-
-When the user says "commit" without more detail on a branch under review,
-use a fixup when a commit on the branch fits, and a plain commit otherwise.
-
-
-## Commit Series
-
-The user reviews branches commit by commit.
-Make each commit one change that can be read, reverted or reworked on its own.
-Put a decision the user might want to change into its own commit.
-Prefer more small commits over fewer mixed ones.
-
-Every commit should compile. Clippy and tests only need to pass at the head,
-unless the user asks for more; `#[expect(dead_code)]` is fine in the middle of a series
-when it allows a cleaner split.
-
-After rewriting history only to reorganize it (reorder, squash, move hunks),
-check that `git diff <old-head> HEAD` is empty and show `git log --oneline <base>..`.
-
-
 ## Fixups
 
 To change lines that a commit on the branch introduced:
 
 1. Find the commit: `git log --oneline -L<start>,<end>:<file> <base>..HEAD`,
    or `git blame <base>..HEAD -- <file>`
-2. Commit with `git commit --fixup=<hash> -- <paths>`
-3. If no commit on the branch touched or relates to these lines, make a plain commit on top
+2. Commit with `git commit --fixup=<hash> -m '<what the fix does>' -- <paths>`
+
+`-m` adds the description as the body of the fixup commit.
+Autosquash drops it, so the description is there only for review.
 
 Don't autosquash until the user asks. When asked, autosquash without an editor:
 
@@ -98,6 +74,18 @@ then commit them as `fixup! B` and autosquash.
 If B comes before A and A depends on those lines, expect a conflict and resolve it
 so both commits keep compiling.
 
+After rewriting history only to reorganize it (reorder, squash, move hunks),
+check that `git diff <old-head> HEAD` is empty and show `git log --oneline <base>..`.
+
+
+## Checks During a Rebase
+
+After a rebase without conflicts, check only the head.
+When a commit conflicts, resolve the conflict, run checks, then continue the rebase.
+Check the head at the end. If it fails, look for a wrong conflict resolution
+or for code that changed without a conflict. Don't recheck every commit.
+See "Checks" in the `dev` skill for what to run.
+
 
 ## Rebasing Onto `dev`
 
@@ -109,7 +97,7 @@ Use `--autostash` if the user has unstaged edits, and report if the stash doesn'
 For stacked branches, rebase the top branch with `--update-refs`,
 so the branches below it move too.
 
-Qdrant squash-merges PRs. After the lower branch of a stack is merged,
+When the repo squash-merges PRs, after the lower branch of a stack is merged,
 its commits on `dev` have new hashes, so rebase only the upper branch's own commits:
 
 ```zsh
@@ -117,18 +105,39 @@ git rebase --onto dev <old-lower-branch-tip> <upper-branch>
 ```
 
 
-## Worktrees
+## SSH Access
 
-Worktrees live in `.worktree/<name>` in the Qdrant repo, which Git ignores.
-A branch can be checked out in only one worktree; check `git worktree list` before
-checking out a branch another agent may be working on.
+`fetch`, `pull` and `push` reach GitHub over SSH.
+The sandbox blocks private keys in `~/.ssh`,
+so `ssh` should authenticate through `ssh-agent`.
 
-The sandbox makes `.git/worktrees` read-only, apart from worktrees the current session
-created. So `git worktree add` and `remove`, and commits or rebases inside a worktree
-the user made, fail there with "Operation not permitted".
-Give the user the exact command to run with `!` instead of retrying.
+On macOS, launchd starts `ssh-agent` on demand when something connects to its socket.
+The socket moves on every boot (`/var/run/com.apple.launchd.<random>/Listeners`),
+so the simplest way to allow it is to allow all Unix sockets in `~/.claude/settings.json`:
 
-To create a worktree, suggest `! qwt.sh <name> [<base>]`. It creates `.worktree/<name>`
-on branch `<name>` (off `dev` by default, or the existing branch),
-and copies `.claude` and `.codex` from the main worktree.
-To remove one, suggest `! git worktree remove .worktree/<name>`.
+```json
+{ "sandbox": { "network": { "allowAllUnixSockets": true } } }
+```
+
+The user adds keys in their own terminal: a sandboxed `ssh-add` can't read private keys,
+and adding a key may prompt for its passphrase.
+
+```zsh
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519   # add a key, save passphrase in keychain
+ssh-add --apple-load-keychain                    # re-add keychain keys, e.g. after a reboot
+```
+
+When a remote operation fails with `Permission denied (publickey)` or an agent error,
+run `ssh-add -l` to find the cause and tell the user how to fix it.
+
+Don't retry the operation, switch the remote to HTTPS, or edit the sandbox settings.
+
+- `Error connecting to agent: Operation not permitted`:
+  The sandbox blocks the agent socket, the user should allow it in the sandbox settings.
+- `Could not open a connection to your authentication agent`,
+  or `Error connecting to agent: No such file or directory`:
+  No agent runs at `$SSH_AUTH_SOCK`, the user should start one.
+- `The agent has no identities.`: 
+  The agent runs but holds no keys, the user should add them.
+
+After the fix, `ssh-add -l` lists the keys and `ssh -T git@github.com` greets the user.
