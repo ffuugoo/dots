@@ -1,13 +1,16 @@
-declare LOCAL=~/.local/bin:~/.cargo/bin:~/Library/Python/3.15/bin:~/.local/npm/bin
+declare LOCAL=~/.local/bin:~/.cargo/bin:~/.local/python/bin:~/.local/ruby/bin:~/.local/npm/bin
 
 declare ORBSTACK=~/.orbstack/bin
 
 declare BREW=/opt/homebrew
 declare RUST=$BREW/opt/rustup/bin
-declare PYTHON=$BREW/opt/python@3/bin:$BREW/opt/python@3/libexec/bin
+declare PYTHON=$BREW/opt/python/bin:$BREW/opt/python/libexec/bin
+declare RUBY=$BREW/opt/ruby/bin
 declare MAKE=$BREW/opt/make/libexec/gnubin
 
-export PATH=$LOCAL:$ORBSTACK:$RUST:$PYTHON:$MAKE:$PATH
+export PATH=$LOCAL:$ORBSTACK:$RUST:$PYTHON:$RUBY:$MAKE:$PATH
+
+export GEM_HOME=~/.local/ruby
 
 export HOMEBREW_NO_ENV_HINTS=1
 export HOMEBREW_REQUIRE_TAP_TRUST=1
