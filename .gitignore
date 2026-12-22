@@ -3,8 +3,9 @@
 /.claude/
 /.codex/
 
-.zed/
 .worktree/
 
 *.sublime-project
 *.sublime-workspace
+
+.zed/
