@@ -3,6 +3,7 @@
 
   "modelSettings": {
     "claude-opus-5-5": {
+      "autoCompactWindow": "auto",
       "effortLevel": "high"
     }
   },
