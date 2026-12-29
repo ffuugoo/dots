@@ -10,6 +10,10 @@ declare MAKE=$BREW/opt/make/libexec/gnubin
 
 export PATH=$LOCAL:$ORBSTACK:$RUST:$PYTHON:$RUBY:$MAKE:$PATH
 
+if [[ ! ~/.local/python/brew -ef $BREW/opt/python || ! ~/.local/ruby/brew -ef $BREW/opt/ruby ]]; then
+    fix-local.sh
+fi
+
 export GEM_HOME=~/.local/ruby
 
 export HOMEBREW_NO_ENV_HINTS=1
