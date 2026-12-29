@@ -1,12 +1,3 @@
-bash
-shellcheck
-shellharden
-
-python@3.14
-uv
-
-node
-
 rustup
 
 cargo-binstall
@@ -14,9 +5,7 @@ cargo-expand
 cargo-nextest
 cargo-spellcheck
 cargo-sweep
-
-messense/macos-cross-toolchains/aarch64-unknown-linux-gnu
-# mingw-w64
+cargo-update
 
 protobuf
 maturin
@@ -28,22 +17,42 @@ make
 ninja
 pkgconf
 
-sccache
+# messense/macos-cross-toolchains/aarch64-unknown-linux-gnu
+# mingw-w64
 
+bash
+bash-language-server
+shellcheck
+shellharden
+
+python
 basedpyright
 ruff
-bash-language-server
+uv
+
+ruby
+
+node
+
 dockerfile-language-server
 yaml-language-server
 
-gh
+container
+fd
 romkatv/gitstatus/gitstatus
+gh
 httpie
 jq
 just
-pandoc
+playwright-cli
 ripgrep
+sccache
 sevenzip
+
+gcx
+k9s
+kubernetes-cli
+logcli
 
 atomicparsley
 eye-d3

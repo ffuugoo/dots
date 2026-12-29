@@ -9,16 +9,17 @@ uninstallpkg
 
 acorn
 iina
+freecad
+kicad
 
 discord
 telegram
-transmission
 ungoogled-chromium
 
 ghostty
 sublime-text
 sublime-merge
-zed
+gram
 orbstack
 syntax-highlight
 
@@ -32,13 +33,16 @@ macpacker
 rar
 
 crossover
+openemu-silicon
 gog-galaxy
 steam
-
-autofirma
 
 android-platform-tools
 ankerwork
 display-pilot
+xppen-pentablet
+
+autofirma
 
 amneziavpn
+tailscale-app
